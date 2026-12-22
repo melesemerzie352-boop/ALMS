@@ -40,15 +40,15 @@ class Product
         $stmt = $this->pdo->prepare($sql);
 
         $stmt->execute([
-            ':farmer_id'    => $data['farmer_id'],
-            ':category_id'  => $data['category_id'],
-            ':name'         => $data['name'],
-            ':description'  => $data['description'] ?? null,
-            ':price'        => $data['price'],
-            ':currency_code'=> $data['currency_code'] ?? 'ETB',
-            ':quantity'     => $data['quantity'],
-            ':unit'         => $data['unit'],
-            ':status'       => $data['status'] ?? 'draft'
+            ':farmer_id' => $data['farmer_id'],
+            ':category_id' => $data['category_id'],
+            ':name' => $data['name'],
+            ':description' => $data['description'] ?? null,
+            ':price' => $data['price'],
+            ':currency_code' => $data['currency_code'] ?? 'ETB',
+            ':quantity' => $data['quantity'],
+            ':unit' => $data['unit'],
+            ':status' => $data['status'] ?? 'draft'
         ]);
 
         return (int) $this->pdo->lastInsertId();
@@ -86,6 +86,7 @@ class Product
                 LIMIT 1";
 
         $stmt = $this->pdo->prepare($sql);
+
         $stmt->execute([
             ':id' => $productId,
             ':farmer_id' => $farmerId
@@ -94,5 +95,60 @@ class Product
         $product = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $product ?: null;
+    }
+
+    /**
+     * Update an existing product.
+     * A farmer can only update their own product.
+     */
+    public function update(
+        int $productId,
+        int $farmerId,
+        array $data
+    ): bool {
+
+        // Verify product ownership.
+        $check = $this->pdo->prepare("
+            SELECT id
+            FROM products
+            WHERE id = :id
+              AND farmer_id = :farmer_id
+            LIMIT 1
+        ");
+
+        $check->execute([
+            ':id' => $productId,
+            ':farmer_id' => $farmerId
+        ]);
+
+        if (!$check->fetch(PDO::FETCH_ASSOC)) {
+            return false;
+        }
+
+        $sql = "
+            UPDATE products
+            SET
+                category_id = :category_id,
+                name = :name,
+                description = :description,
+                price = :price,
+                quantity = :quantity,
+                unit = :unit
+            WHERE id = :id
+              AND farmer_id = :farmer_id
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':category_id' => $data['category_id'],
+            ':name' => $data['name'],
+            ':description' => $data['description'] ?? null,
+            ':price' => $data['price'],
+            ':quantity' => $data['quantity'],
+            ':unit' => $data['unit'],
+            ':id' => $productId,
+            ':farmer_id' => $farmerId
+        ]);
     }
 }

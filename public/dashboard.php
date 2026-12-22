@@ -3,7 +3,6 @@
 
 session_start();
 
-// Only authenticated users can access the dashboard.
 if (!isset($_SESSION['user_id'], $_SESSION['role'])) {
     header('Location: login.php');
     exit;
@@ -20,96 +19,184 @@ if (!in_array($role, ['farmer', 'buyer', 'admin'], true)) {
     exit;
 }
 
-$roleTitle = ucfirst($role);
+function e($value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+}
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ALMS Dashboard</title>
+    <title>ALMS | Farmer Dashboard</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6f3;
-            margin: 0;
-        }
-
-        header {
-            background: #245b36;
-            color: white;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
-        }
-
-        .welcome {
-            color: #245b36;
-        }
-
-        .logout {
-            display: inline-block;
-            background: #b52d2d;
-            color: white;
-            padding: 11px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-top: 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 
 <body>
 
-<header>
-    <h2>Agricultural Linkage and Management System</h2>
+<header class="main-header">
+
+    <div class="brand">
+        <span class="brand-icon">🌱</span>
+        <div>
+            <h2>ALMS</h2>
+            <small>Agricultural Linkage and Management System</small>
+        </div>
+    </div>
+
+    <a href="logout.php" class="logout-btn">
+        <span>↪</span> Logout
+    </a>
+
 </header>
 
-<div class="container">
+<main class="dashboard-container">
 
-    <h2 class="welcome">
-        Welcome, <?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?>!
-    </h2>
+    <section class="welcome-section">
 
-    <p>
-        You are successfully logged in to ALMS.
-    </p>
+        <div>
+            <p class="welcome-label">FARMER WORKSPACE</p>
 
-    <p>
-        <strong>Account role:</strong>
-        <?= htmlspecialchars($roleTitle, ENT_QUOTES, 'UTF-8') ?>
-    </p>
+            <h1>
+                Welcome, <?= e($fullName) ?>!
+            </h1>
+
+            <p>
+                Manage your farm information and agricultural products
+                from one place.
+            </p>
+        </div>
+
+        <div class="farmer-badge">
+            🌾 Farmer Account
+        </div>
+
+    </section>
 
     <?php if ($role === 'farmer'): ?>
 
-        <h3>Farmer Dashboard</h3>
-        <p>Your farmer account dashboard is ready.</p>
+        <section class="dashboard-section">
+
+            <h2>Manage Your Farm</h2>
+
+            <p class="section-description">
+                Select a service below to continue.
+            </p>
+
+            <div class="dashboard-grid">
+
+                <!-- PROFILE CARD -->
+                <a href="profile.php" class="dashboard-card profile-card">
+
+                    <div class="card-icon">👤</div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        Manage your personal information,
+                        farm details, location and contact information.
+                    </p>
+
+                    <span class="card-link">
+                        Manage Profile →
+                    </span>
+
+                </a>
+
+                <!-- PRODUCTS CARD -->
+                <a href="farmer_products.php" class="dashboard-card products-card">
+
+                    <div class="card-icon">🌾</div>
+
+                    <h3>My Products</h3>
+
+                    <p>
+                        View your registered agricultural products,
+                        prices, available quantities and product status.
+                    </p>
+
+                    <span class="card-link">
+                        View Products →
+                    </span>
+
+                </a>
+
+                <!-- ADD PRODUCT CARD -->
+                <a href="add_product.php" class="dashboard-card add-card">
+
+                    <div class="card-icon">➕</div>
+
+                    <h3>Add New Product</h3>
+
+                    <p>
+                        Register a new agricultural product
+                        and provide its price, quantity and description.
+                    </p>
+
+                    <span class="card-link">
+                        Add Product →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
 
     <?php elseif ($role === 'buyer'): ?>
 
-        <h3>Buyer Dashboard</h3>
-        <p>Your buyer account dashboard is ready.</p>
+        <section class="dashboard-section">
+
+            <h2>Buyer Dashboard</h2>
+
+            <div class="dashboard-grid">
+
+                <a href="profile.php" class="dashboard-card profile-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Manage your buyer information.</p>
+                    <span class="card-link">Manage Profile →</span>
+                </a>
+
+            </div>
+
+        </section>
 
     <?php elseif ($role === 'admin'): ?>
 
-        <h3>Administrator Dashboard</h3>
-        <p>Your administrator dashboard is ready.</p>
+        <section class="dashboard-section">
+
+            <h2>Administrator Dashboard</h2>
+
+            <div class="dashboard-grid">
+
+                <a href="profile.php" class="dashboard-card profile-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>Manage your administrator information.</p>
+                    <span class="card-link">Manage Profile →</span>
+                </a>
+
+            </div>
+
+        </section>
 
     <?php endif; ?>
 
-    <a class="logout" href="logout.php">Logout</a>
+    <footer class="dashboard-footer">
+        <p>
+            © <?= date('Y') ?> ALMS.
+            Agricultural Linkage and Management System.
+        </p>
+    </footer>
 
-</div>
+</main>
 
 </body>
 </html>

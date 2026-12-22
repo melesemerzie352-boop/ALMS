@@ -1,0 +1,486 @@
+
+/* =========================================
+   ALMS - FARMER PRODUCTS PAGE
+   ========================================= */
+
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f3;
+    color: #26352b;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.page-header {
+    background: #176b3a;
+    color: white;
+    padding: 18px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-actions a {
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.dashboard-btn {
+    background: white;
+    color: #176b3a;
+}
+
+.dashboard-btn:hover {
+    background: #e6f2e9;
+}
+
+.logout-btn {
+    background: #d94343;
+    color: white;
+}
+
+.logout-btn:hover {
+    background: #b92d2d;
+}
+
+/* =========================================
+   MAIN PAGE CONTAINER
+   ========================================= */
+
+.page-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* =========================================
+   PAGE HEADING
+   ========================================= */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #176b3a;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #6b786e;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.add-product-btn {
+    display: inline-block;
+    background: #e68a24;
+    color: white;
+    padding: 12px 19px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background: #c97616;
+}
+
+/* =========================================
+   PRODUCT TABLE CARD
+   ========================================= */
+
+.table-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #176b3a #eaf3ec;
+}
+
+/* Chrome, Edge and Safari scrollbar */
+
+.table-card::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-card::-webkit-scrollbar-track {
+    background: #eaf3ec;
+    border-radius: 10px;
+}
+
+.table-card::-webkit-scrollbar-thumb {
+    background: #176b3a;
+    border-radius: 10px;
+}
+
+.table-card::-webkit-scrollbar-thumb:hover {
+    background: #0e4f29;
+}
+
+/* =========================================
+   PRODUCTS TABLE
+   ========================================= */
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.products-table th {
+    background: #eaf3ec;
+    color: #176b3a;
+    text-align: left;
+    padding: 15px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.products-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.products-table tr:hover {
+    background: #f8fbf8;
+}
+
+/* =========================================
+   PRODUCT STATUS
+   ========================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status-active {
+    background: #d9f3df;
+    color: #176b3a;
+}
+
+.status-draft {
+    background: #fff0d6;
+    color: #98600b;
+}
+
+.status-inactive {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.status-sold_out {
+    background: #fde1e1;
+    color: #a32b2b;
+}
+
+/* =========================================
+   EMPTY PRODUCT STATE
+   ========================================= */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.empty-state h3 {
+    color: #176b3a;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #6b786e;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.empty-state a {
+    display: inline-block;
+    background: #176b3a;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.empty-state a:hover {
+    background: #0e4f29;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.page-footer {
+    text-align: center;
+    color: #89938b;
+    font-size: 13px;
+    padding: 25px 10px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .page-header {
+        padding: 16px 4%;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .header-actions {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .header-actions a {
+        text-align: center;
+        flex: 1;
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .page-container {
+        width: 95%;
+        margin: 22px auto;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .add-product-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Mobile horizontal table scrolling */
+
+    .table-card {
+        padding: 10px;
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+    }
+
+    .products-table {
+        min-width: 900px;
+        width: 900px;
+    }
+
+    .products-table th,
+    .products-table td {
+        white-space: nowrap;
+    }
+
+    .products-table th {
+        padding: 13px 10px;
+        font-size: 12px;
+    }
+
+    .products-table td {
+        padding: 13px 10px;
+        font-size: 13px;
+    }
+
+    .empty-state {
+        padding: 35px 12px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+   ========================================= */
+
+@media (max-width: 380px) {
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .header-actions a {
+        font-size: 12px;
+    }
+}
+.update-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #176b3a;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.update-btn:hover {
+    background: #10542c;
+    color: white;
+}
+/* Responsive product table */
+
+.table-card {
+    min-width: 0;
+}
+
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.products-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+/* Product action buttons */
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.delete-form {
+    margin: 0;
+}
+
+.delete-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #991b1b;
+    outline-offset: 3px;
+}
+
+/* Success and error messages */
+
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .product-actions {
+        gap: 6px;
+    }
+
+    .delete-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+}
